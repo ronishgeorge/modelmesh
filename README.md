@@ -238,7 +238,7 @@ modelmesh/
 >
 > - Developed a framework-agnostic ML model serving platform spanning 3,300+ lines of production Python and supporting 3 model formats (sklearn, PyTorch, ONNX), 4 deployment strategies (full, canary, shadow, A/B), and 21 versioned REST endpoints, enabling data science teams to ship models through a single registry without bespoke per-project deployment infrastructure
 > - Implemented a consistent-hashing A/B router, canary deployments with configurable sliding-window error tracking and auto-rollback, shadow deployments with response-diff logging, Redis-backed prediction cache, dynamic batching, power-of-two-choices load balancing, and PSI + Kolmogorov-Smirnov drift detection across rolling input windows
-> - Built a scalable async FastAPI gateway instrumented with 6 Prometheus metric families (RPS, latency, error rate, cache hits, drift PSI, deployment status), structured JSON logging, circuit breakers (CLOSED/OPEN/HALF_OPEN), Alembic-managed Postgres schema, Kubernetes HPA manifests, and chaos-injection utilities for fault-tolerance validation
+> - Built a scalable async FastAPI gateway instrumented with **7 named Prometheus metrics** (http_requests_total, http_request_duration_seconds, predictions_total, prediction_latency, active_deployments, canary_error_rate, cache_events), structured JSON logging, **3-state circuit breakers** (CLOSED/OPEN/HALF_OPEN), Alembic-managed Postgres schema, Kubernetes HPA manifests, and chaos-injection utilities for fault-tolerance validation
 
 ---
 
