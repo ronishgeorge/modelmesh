@@ -236,9 +236,9 @@ modelmesh/
 
 > **ModelMesh Distributed ML Model Serving Platform | Python, FastAPI, PostgreSQL, Redis, Prometheus, Grafana, Docker, Kubernetes, SQLAlchemy, Alembic**
 >
-> - Developed a framework-agnostic ML model serving platform supporting canary releases, shadow deployments, and automatic rollback, enabling data science teams to ship models in under a minute without manual SRE intervention
-> - Implemented a versioned model registry with sklearn / PyTorch / ONNX adapters, a consistent-hashing A/B router, Redis-backed prediction cache with dynamic batching, and PSI / Kolmogorov-Smirnov drift detection across rolling input windows
-> - Built a scalable FastAPI gateway supporting authentication, request-level Prometheus metrics, circuit breakers, and Kubernetes-native horizontal pod autoscaling, achieving p99 latency under 80ms at 500 RPS and sub-30-second rollback under chaos-injected failure
+> - Developed a framework-agnostic ML model serving platform spanning 3,300+ lines of production Python and supporting 3 model formats (sklearn, PyTorch, ONNX), 4 deployment strategies (full, canary, shadow, A/B), and 21 versioned REST endpoints, enabling data science teams to ship models through a single registry without bespoke per-project deployment infrastructure
+> - Implemented a consistent-hashing A/B router, canary deployments with configurable sliding-window error tracking and auto-rollback, shadow deployments with response-diff logging, Redis-backed prediction cache, dynamic batching, power-of-two-choices load balancing, and PSI + Kolmogorov-Smirnov drift detection across rolling input windows
+> - Built a scalable async FastAPI gateway instrumented with 6 Prometheus metric families (RPS, latency, error rate, cache hits, drift PSI, deployment status), structured JSON logging, circuit breakers (CLOSED/OPEN/HALF_OPEN), Alembic-managed Postgres schema, Kubernetes HPA manifests, and chaos-injection utilities for fault-tolerance validation
 
 ---
 
