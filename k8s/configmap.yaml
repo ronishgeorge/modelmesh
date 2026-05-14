@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: modelmesh-config
+  namespace: modelmesh
+data:
+  MODELMESH_DATABASE_URL: "postgresql+psycopg2://modelmesh:modelmesh@postgres:5432/modelmesh"
+  MODELMESH_REDIS_URL: "redis://redis:6379/0"
+  MODELMESH_ARTIFACT_DIR: "/app/artifacts"
+  MODELMESH_LOG_LEVEL: "INFO"
+  MODELMESH_ENABLE_METRICS: "true"
+  MODELMESH_CACHE_TTL_SECONDS: "300"
+  MODELMESH_BATCH_MAX_SIZE: "32"
+  MODELMESH_BATCH_MAX_WAIT_MS: "10"
+  MODELMESH_CIRCUIT_FAILURE_THRESHOLD: "5"
+  MODELMESH_CIRCUIT_RECOVERY_SECONDS: "30"
