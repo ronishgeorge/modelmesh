@@ -61,7 +61,10 @@ class Model(Base):
     extra_metadata: Mapped[Optional[dict[str, Any]]] = mapped_column(JSON, nullable=True)
 
     deployments: Mapped[list["Deployment"]] = relationship(
-        "Deployment", back_populates="model", cascade="all, delete-orphan"
+        "Deployment",
+        back_populates="model",
+        cascade="all, delete-orphan",
+        foreign_keys="Deployment.model_id",
     )
 
     def __repr__(self) -> str:  # pragma: no cover - trivial

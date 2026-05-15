@@ -22,16 +22,23 @@ class Base(DeclarativeBase):
 
 
 def _build_engine(database_url: str) -> Engine:
-    connect_args = {}
     if database_url.startswith("sqlite"):
-        # SQLite + FastAPI threading
-        connect_args["check_same_thread"] = False
-        return create_engine(database_url, connect_args=connect_args, future=True)
+        # SQLite + FastAPI threading. Use StaticPool to share one connection
+        # across threads (SQLite is single-writer anyway) which prevents
+        # pool-exhaustion timeouts under concurrent inference load.
+        from sqlalchemy.pool import StaticPool
+        return create_engine(
+            database_url,
+            connect_args={"check_same_thread": False},
+            poolclass=StaticPool,
+            future=True,
+        )
     return create_engine(
         database_url,
         pool_pre_ping=True,
-        pool_size=10,
-        max_overflow=20,
+        pool_size=50,
+        max_overflow=50,
+        pool_timeout=5,
         future=True,
     )
 
